@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../config/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-emerald-600);
+        outline-offset: 2px;
+    }
+
+    dialog::backdrop {
+        background: rgb(9 24 19 / 0.55);
+        backdrop-filter: blur(2px);
+    }
+}
+
+@layer components {
+    .hero-hijau {
+        @apply relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-700 to-emerald-500 text-white;
+    }
+
+    .btn-utama,
+    .btn-kedua,
+    .btn-bahaya {
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-50;
+    }
+
+    .btn-utama {
+        @apply bg-emerald-600 text-white shadow-sm shadow-emerald-900/15 hover:bg-emerald-700 active:bg-emerald-800;
+    }
+
+    .btn-kedua {
+        @apply border border-zinc-200 bg-white text-zinc-800 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50 active:bg-zinc-100;
+    }
+
+    .btn-bahaya {
+        @apply bg-red-600 text-white shadow-xs hover:bg-red-700;
+    }
+
+    .btn-kecil {
+        @apply min-h-10 rounded-xl px-3.5 text-sm;
+    }
+
+    .input {
+        @apply block min-h-12 w-full rounded-xl border border-zinc-300 bg-zinc-50/50 px-3.5 text-zinc-900 transition-colors duration-150 placeholder:text-zinc-400 focus:border-emerald-600 focus:bg-white focus:ring-3 focus:ring-emerald-600/15 focus:outline-none;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-semibold text-zinc-800;
+    }
+
+    .kartu {
+        @apply rounded-2xl border border-zinc-200/80 bg-white shadow-xs;
+    }
+
+    .kartu-aksi {
+        @apply rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md active:scale-[0.99];
+    }
+
+    .tautan {
+        @apply font-semibold text-emerald-700 underline decoration-emerald-700/30 underline-offset-4 hover:decoration-emerald-700;
+    }
+
+    .pilihan {
+        @apply flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 transition-all duration-150 hover:border-emerald-300 hover:bg-emerald-50/30 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/80 has-[:checked]:shadow-2xs has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald-600;
+    }
+
+    .pilihan input {
+        @apply size-5 shrink-0 accent-emerald-600;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    }
+}
