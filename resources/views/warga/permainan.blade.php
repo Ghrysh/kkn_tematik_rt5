@@ -1,7 +1,12 @@
+@php
+    $soalDenganAudio = collect($soal)->values()->map(fn ($item, $i) => $item + [
+        'audio' => asset("audio/game-{$i}.mp3"),
+    ])->all();
+@endphp
 <x-layout judul="Tantangan Pilah Sampah — RW 04 Nyengseret" navigasi="warga">
     <div
         x-data="permainanPilah({
-            soal: @js($soal),
+            soal: @js($soalDenganAudio),
             urlSimpan: @js(route('warga.permainan.skor')),
             csrf: @js(csrf_token()),
             skorTerbaik: {{ $skorTerbaik }},
@@ -126,46 +131,42 @@
                     <p class="mt-1 text-xs text-zinc-500">Pilih satu tempat sampah di bawah ini</p>
                 </div>
 
-                {{-- 4 Tombol Tempat Sampah Liquid Glass Serasi --}}
+                {{-- 4 Tombol Tempat Sampah Tanpa Bocoran Contoh --}}
                 <div class="grid grid-cols-2 gap-3 pt-1">
                     <button
                         type="button"
                         @click="pilih('organik')"
                         :disabled="umpanBalik !== null"
-                        class="flex min-h-20 cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/85 bg-emerald-50/75 p-3 text-[#14201b] shadow-xs backdrop-blur-md transition-all hover:bg-emerald-50 active:scale-95 disabled:opacity-60"
+                        class="flex min-h-16 cursor-pointer items-center justify-center rounded-2xl border border-white/85 bg-emerald-50/75 p-3 shadow-xs backdrop-blur-md transition-all hover:bg-emerald-50 active:scale-95 disabled:opacity-60"
                     >
-                        <span class="text-sm font-extrabold text-[#156147]">Organik</span>
-                        <span class="text-[11px] font-medium text-[#4a6258]">Sisa makanan &amp; daun</span>
+                        <span class="text-base font-extrabold text-[#156147]">Organik</span>
                     </button>
 
                     <button
                         type="button"
                         @click="pilih('anorganik')"
                         :disabled="umpanBalik !== null"
-                        class="flex min-h-20 cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/85 bg-teal-50/75 p-3 text-[#14201b] shadow-xs backdrop-blur-md transition-all hover:bg-teal-50 active:scale-95 disabled:opacity-60"
+                        class="flex min-h-16 cursor-pointer items-center justify-center rounded-2xl border border-white/85 bg-teal-50/75 p-3 shadow-xs backdrop-blur-md transition-all hover:bg-teal-50 active:scale-95 disabled:opacity-60"
                     >
-                        <span class="text-sm font-extrabold text-teal-800">Anorganik</span>
-                        <span class="text-[11px] font-medium text-[#4a6258]">Plastik, kertas, kaleng</span>
+                        <span class="text-base font-extrabold text-teal-800">Anorganik</span>
                     </button>
 
                     <button
                         type="button"
                         @click="pilih('b3')"
                         :disabled="umpanBalik !== null"
-                        class="flex min-h-20 cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/85 bg-rose-50/70 p-3 text-[#14201b] shadow-xs backdrop-blur-md transition-all hover:bg-rose-50 active:scale-95 disabled:opacity-60"
+                        class="flex min-h-16 cursor-pointer items-center justify-center rounded-2xl border border-white/85 bg-rose-50/70 p-3 shadow-xs backdrop-blur-md transition-all hover:bg-rose-50 active:scale-95 disabled:opacity-60"
                     >
-                        <span class="text-sm font-extrabold text-rose-800">B3</span>
-                        <span class="text-[11px] font-medium text-[#5e5255]">Baterai, lampu, obat</span>
+                        <span class="text-base font-extrabold text-rose-800">B3</span>
                     </button>
 
                     <button
                         type="button"
                         @click="pilih('residu')"
                         :disabled="umpanBalik !== null"
-                        class="flex min-h-20 cursor-pointer flex-col items-center justify-center rounded-2xl border border-white/85 bg-white/75 p-3 text-[#14201b] shadow-xs backdrop-blur-md transition-all hover:bg-white active:scale-95 disabled:opacity-60"
+                        class="flex min-h-16 cursor-pointer items-center justify-center rounded-2xl border border-white/85 bg-white/75 p-3 shadow-xs backdrop-blur-md transition-all hover:bg-white active:scale-95 disabled:opacity-60"
                     >
-                        <span class="text-sm font-extrabold text-[#364740]">Residu</span>
-                        <span class="text-[11px] font-medium text-[#5a6c64]">Popok, tisu, masker</span>
+                        <span class="text-base font-extrabold text-[#364740]">Residu</span>
                     </button>
                 </div>
             </div>
@@ -182,7 +183,7 @@
                     </div>
                     <button
                         type="button"
-                        @click="$store.audio.toggleBicara(umpanBalik.penjelasan, 'feedback-' + indeks, @js(asset('audio/game-')) + indeks + '.mp3')"
+                        @click="$store.audio.toggleBicara(umpanBalik.penjelasan, 'feedback-' + indeks, soalAktif?.audio)"
                         aria-label="Dengarkan penjelasan"
                         class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white text-emerald-700 hover:bg-emerald-100"
                     >

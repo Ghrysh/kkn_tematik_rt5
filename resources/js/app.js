@@ -288,9 +288,10 @@ Alpine.data('ceritaMateri', (narasiDaftar = [], audioDaftar = []) => ({
     },
 }));
 
-// Permainan Interaktif "Tantangan Pilah Sampah" (tanpa sound effect)
+// Permainan Interaktif "Tantangan Pilah Sampah" (urutan soal acak tiap bermain)
 Alpine.data('permainanPilah', (konfig) => ({
-    daftarSoal: konfig.soal || [],
+    soalAsli: konfig.soal || [],
+    daftarSoal: [...(konfig.soal || [])],
     urlSimpan: konfig.urlSimpan,
     csrf: konfig.csrf,
     skorTerbaik: konfig.skorTerbaik || 0,
@@ -311,8 +312,18 @@ Alpine.data('permainanPilah', (konfig) => ({
         return Math.round((this.benar / this.daftarSoal.length) * 100);
     },
 
+    acakSoal() {
+        const arr = [...this.soalAsli];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        this.daftarSoal = arr;
+    },
+
     mulai() {
         Alpine.store('audio').berhentiBicara();
+        this.acakSoal();
         this.status = 'main';
         this.indeks = 0;
         this.benar = 0;
