@@ -71,26 +71,39 @@
         </div>
 
         <div class="rounded-xl bg-emerald-50/70 px-4 py-3 text-xs text-emerald-950">
-            Alamat: <strong>{{ $keluarga->alamat }}</strong> · Anggota keluarga: <strong class="tabular-nums">{{ $keluarga->jumlah_anggota }} orang</strong>
+            Wilayah: <strong>{{ $keluarga->rumah->label_rt }} / RW {{ config('pilah.wilayah.rw') }}</strong> · Alamat: <strong>{{ $keluarga->alamat }}</strong> · Anggota: <strong class="tabular-nums">{{ $keluarga->jumlah_anggota }} orang</strong>
         </div>
     </div>
 
-    {{-- Langkah 1..8: Bagian A..H dengan tombol skala 1-5 yang ringkas & interaktif --}}
+    {{-- Langkah 1..8: Bagian A..H dengan tombol skala 1-5 & voice-over opsional --}}
     @foreach($bagian as $kode => $b)
         @php $idx = $loop->iteration; @endphp
         <div x-show="langkah === {{ $idx }}" x-cloak x-ref="langkah{{ $idx }}" class="space-y-4">
-            <div class="rounded-2xl bg-emerald-800 px-5 py-4 text-white">
-                <p class="text-xs font-semibold text-emerald-200">Bagian {{ $kode }}</p>
-                <h2 class="text-lg font-bold text-balance">{{ $b['judul'] }}</h2>
+            <div class="hero-hijau rounded-3xl px-5 py-4">
+                <p class="text-xs font-semibold text-emerald-100">Bagian {{ $kode }}</p>
+                <h2 class="text-lg font-extrabold tracking-tight text-balance">{{ $b['judul'] }}</h2>
             </div>
 
             @foreach($b['soal'] as $no => $teks)
                 @php $terpilih = (int) old("jawaban.$no", $isian?->nilai($no) ?? 0); @endphp
                 <fieldset data-wajib x-data="{ v: {{ $terpilih }} }" class="kartu p-4 sm:p-5 space-y-3.5">
-                    <legend class="text-sm sm:text-base font-semibold text-zinc-900 text-pretty leading-snug">
-                        <span class="mr-1 inline-flex size-6 items-center justify-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-800 tabular-nums">{{ $no }}</span>
-                        {{ $teks }}
-                    </legend>
+                    <div class="flex items-start justify-between gap-2">
+                        <legend class="text-sm sm:text-base font-semibold text-zinc-900 text-pretty leading-snug">
+                            <span class="mr-1 inline-flex size-6 items-center justify-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-800 tabular-nums">{{ $no }}</span>
+                            {{ $teks }}
+                        </legend>
+                        <button
+                            type="button"
+                            @click="$store.audio.toggleBicara(@js($teks), 'soal-' + {{ $no }}, @js(asset("audio/soal-{$no}.mp3")))"
+                            aria-label="Bacakan pernyataan nomor {{ $no }}"
+                            class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                        >
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5a5 5 0 010 7"/>
+                            </svg>
+                        </button>
+                    </div>
 
                     <div class="grid grid-cols-5 gap-2">
                         @foreach($skala as $nilai => $ket)

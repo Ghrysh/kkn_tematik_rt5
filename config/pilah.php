@@ -9,12 +9,14 @@
 return [
 
     'wilayah' => [
-        'rt' => env('PILAH_RT', '05'),
+        'rt' => env('PILAH_RT', '01-09'),
         'rw' => env('PILAH_RW', '04'),
         'kelurahan' => env('PILAH_KELURAHAN', 'Nyengseret'),
         'kecamatan' => env('PILAH_KECAMATAN', 'Astanaanyar'),
         'kota' => env('PILAH_KOTA', 'Kota Bandung'),
     ],
+
+    'daftar_rt' => ['01', '02', '03', '04', '05', '06', '07', '08', '09'],
 
     'skala' => [
         1 => 'Sangat tidak setuju',
@@ -145,11 +147,75 @@ return [
 
     // Urutan materi belajar warga. Isi ada di resources/views/warga/materi/{slug}.blade.php
     'materi' => [
-        'jenis-sampah' => 'Kenali jenis sampah',
-        'cara-memilah' => 'Cara memilah di rumah',
-        'olah-organik' => 'Mengolah sampah dapur',
-        'bank-sampah' => 'Sampah anorganik dan bank sampah',
-        'b3-residu' => 'Sampah B3 dan residu',
+        'jenis-sampah' => 'Kenali 4 Jenis Sampah',
+        'cara-memilah' => 'Cara Mudah Memilah di Rumah',
+        'olah-organik' => 'Ubah Sampah Dapur Jadi Berkah',
+        'bank-sampah' => 'Anorganik Bernilai & Bank Sampah',
+        'b3-residu' => 'Waspada B3 & Kelola Residu',
+    ],
+
+    // Daftar soal permainan interaktif "Tantangan Pilah Sampah"
+    'permainan' => [
+        [
+            'nama' => 'Sisa Nasi & Sayur',
+            'kategori' => 'organik',
+            'ikon' => 'nasi',
+            'penjelasan' => 'Sisa makanan dan sayur cepat membusuk dan bisa diolah jadi kompos atau pakan maggot.',
+        ],
+        [
+            'nama' => 'Botol Air Mineral',
+            'kategori' => 'anorganik',
+            'ikon' => 'botol',
+            'penjelasan' => 'Botol plastik PET bernilai ekonomis. Kosongkan, bilas, pipihkan, lalu setor ke bank sampah!',
+        ],
+        [
+            'nama' => 'Baterai Bekas Jam',
+            'kategori' => 'b3',
+            'ikon' => 'baterai',
+            'penjelasan' => 'Baterai mengandung logam berat beracun (B3). Pisahkan di wadah tertutup, jangan dicampur sampah biasa.',
+        ],
+        [
+            'nama' => 'Popok Bayi Bekas',
+            'kategori' => 'residu',
+            'ikon' => 'popok',
+            'penjelasan' => 'Popok sekali pakai sulit didaur ulang, sehingga masuk ke tempat sampah Residu.',
+        ],
+        [
+            'nama' => 'Kulit Pisang & Buah',
+            'kategori' => 'organik',
+            'ikon' => 'buah',
+            'penjelasan' => 'Kulit buah kaya nutrisi alami, cocok untuk eco-enzyme, biopori, atau komposter dapur.',
+        ],
+        [
+            'nama' => 'Kardus Bekas Paket',
+            'kategori' => 'anorganik',
+            'ikon' => 'kardus',
+            'penjelasan' => 'Kardus kering termasuk anorganik yang mudah didaur ulang dan laku di bank sampah.',
+        ],
+        [
+            'nama' => 'Lampu Neon Rusak',
+            'kategori' => 'b3',
+            'ikon' => 'lampu',
+            'penjelasan' => 'Lampu neon mengandung merkuri berbahaya (B3). Bungkus kardus agar tidak pecah dan pisahkan.',
+        ],
+        [
+            'nama' => 'Tisu Kotor & Masker',
+            'kategori' => 'residu',
+            'ikon' => 'tisu',
+            'penjelasan' => 'Tisu kotor dan masker bekas tidak bisa didaur ulang, masukkan ke kantong Residu.',
+        ],
+        [
+            'nama' => 'Kaleng Susu / Minuman',
+            'kategori' => 'anorganik',
+            'ikon' => 'kaleng',
+            'penjelasan' => 'Kaleng aluminium atau logam sangat bernilai untuk didaur ulang. Bilas dulu agar tidak bau.',
+        ],
+        [
+            'nama' => 'Daun Kering Halaman',
+            'kategori' => 'organik',
+            'ikon' => 'daun',
+            'penjelasan' => 'Daun kering adalah bahan karbon terbaik untuk campuran kompos agar tidak berbau.',
+        ],
     ],
 
     // Laporan dianggap aktif bila ada dalam N hari terakhir.

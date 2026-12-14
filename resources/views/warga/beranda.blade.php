@@ -1,190 +1,339 @@
-@php
-    $persenMateri = $jumlahMateri ? round($keluarga->jumlahMateriDibaca() / $jumlahMateri * 100) : 0;
-@endphp
-<x-layout judul="Beranda Warga" navigasi="warga">
-    {{-- Hero Sapaan & Jejak 7 Hari --}}
-    <div class="hero-hijau -mx-4 -mt-6 rounded-b-[2rem] px-5 pt-4 pb-16 shadow-sm">
-        <div class="space-y-4">
-            <div class="flex items-start justify-between gap-3">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-50 tabular-nums">
-                        {{ $keluarga->kode }} · PIN {{ $keluarga->pin }}
-                    </span>
-                    <h1 class="mt-2 text-2xl font-bold tracking-tight text-white text-balance">
-                        Halo, {{ $keluarga->nama_kk }}
-                    </h1>
-                    <p class="text-xs text-emerald-100">Rumah No. {{ $keluarga->rumah->nomor_rumah }} · {{ $keluarga->alamat }}</p>
-                </div>
+<x-layout judul="Edukasi Pilah Sampah — RW 04 Nyengseret" navigasi="warga">
+    @php
+        $adaVideoVeo = file_exists(public_path('video/edukasi-pilah.mp4'));
+        $adeganVideo = [
+            [
+                'slug' => 'jenis-sampah',
+                'judul' => '1. Kenapa Harus Dipilah?',
+                'ringkas' => 'Lebih dari 50% sampah di rumah kita adalah sisa dapur yang bisa diolah agar RW 04 tetap bersih dan sehat.',
+                'audio' => asset('audio/adegan-1.mp3'),
+                'urlSelesai' => route('warga.belajar.materi', 'jenis-sampah'),
+                'fase' => [
+                    ['mulai' => 0, 'teks' => 'Lebih dari 50% sampah rumah tangga adalah sisa dapur yang sebenarnya bisa diolah.'],
+                    ['mulai' => 35, 'teks' => 'Jika semua sampah dicampur, rumah cepat bau, mengundang lalat, dan menumpuk di TPA.'],
+                    ['mulai' => 70, 'teks' => 'Dengan memilah dari rumah, lingkungan RW 04 jadi jauh lebih bersih dan sehat!'],
+                ],
+            ],
+            [
+                'slug' => 'cara-memilah',
+                'judul' => '2. Kenali 4 Jenis Sampah',
+                'ringkas' => 'Kenali 4 jenis sampah rumah tangga: Organik, Anorganik, B3 Berbahaya, dan Residu.',
+                'audio' => asset('audio/adegan-2.mp3'),
+                'urlSelesai' => route('warga.belajar.materi', 'cara-memilah'),
+                'fase' => [
+                    ['mulai' => 0, 'teks' => 'Pertama, ORGANIK: sisa nasi, potongan sayur, dan kulit buah yang mudah membusuk.'],
+                    ['mulai' => 31, 'teks' => 'Kedua, ANORGANIK: botol plastik, kardus, dan kaleng bersih yang bisa didaur ulang.'],
+                    ['mulai' => 58, 'teks' => 'Ketiga, B3 BERBAHAYA: baterai bekas, lampu rusak, dan bahan kimia beracun.'],
+                    ['mulai' => 81, 'teks' => 'Keempat, RESIDU: popok sekali pakai dan tisu kotor yang tidak bisa didaur ulang.'],
+                ],
+            ],
+            [
+                'slug' => 'olah-organik',
+                'judul' => '3. Cara Praktis di Dapur',
+                'ringkas' => 'Tidak perlu tempat sampah mahal — cukup ember bekas, kardus, tiriskan kuah, dan bilas botol.',
+                'audio' => asset('audio/adegan-3.mp3'),
+                'urlSelesai' => route('warga.belajar.materi', 'olah-organik'),
+                'fase' => [
+                    ['mulai' => 0, 'teks' => 'Tidak perlu beli tempat sampah mahal! Pakai ember bekas bertutup, kardus, dan kantong.'],
+                    ['mulai' => 39, 'teks' => 'Tiriskan kuah makanan sebelum masuk wadah organik agar tidak cepat bau.'],
+                    ['mulai' => 69, 'teks' => 'Bilas sebentar botol bekas agar bersih dan tidak mengundang semut di dapur.'],
+                ],
+            ],
+            [
+                'slug' => 'bank-sampah',
+                'judul' => '4. Sampah Dapur Jadi Berkah',
+                'ringkas' => 'Sisa sayur dan kulit buah bisa jadi kompos ember tumpuk, biopori, atau eco-enzyme.',
+                'audio' => asset('audio/adegan-4.mp3'),
+                'urlSelesai' => route('warga.belajar.materi', 'bank-sampah'),
+                'fase' => [
+                    ['mulai' => 0, 'teks' => 'Sampah dapur bisa jadi berkah! Olah sisa sayur & kulit buah di komposter ember tumpuk.'],
+                    ['mulai' => 39, 'teks' => 'Bisa juga dibuat lubang biopori atau eco-enzyme untuk menyuburkan tanaman di rumah.'],
+                    ['mulai' => 71, 'teks' => 'Belum sempat mengolah sendiri? Cukup pisahkan agar siap disalurkan ke pengolah organik RW 04.'],
+                ],
+            ],
+            [
+                'slug' => 'b3-residu',
+                'judul' => '5. Tabung ke Bank Sampah',
+                'ringkas' => 'Botol plastik, kardus, dan kaleng bersih bisa ditabung ke Bank Sampah RW 04.',
+                'audio' => asset('audio/adegan-5.mp3'),
+                'urlSelesai' => route('warga.belajar.materi', 'b3-residu'),
+                'fase' => [
+                    ['mulai' => 0, 'teks' => 'Botol plastik, kardus, kertas, dan kaleng yang bersih serta kering punya nilai ekonomi.'],
+                    ['mulai' => 37, 'teks' => 'Kumpulkan terpisah lalu timbang dan setor ke Bank Sampah RW 04!'],
+                    ['mulai' => 69, 'teks' => 'Lingkungan RW 04 makin rapi, keluarga pun dapat tabungan tambahan. Yuk mulai hari ini!'],
+                ],
+            ],
+        ];
+        $skorGame = (int) ($keluarga->skor_game ?? 0);
+        $selesaiCount = count($dibaca);
+    @endphp
 
-                <div class="shrink-0 rounded-2xl bg-white/15 px-3 py-2 text-right backdrop-blur-xs tabular-nums">
-                    <p class="text-[11px] text-emerald-100">Terpilah</p>
-                    <p class="text-base font-bold text-white">{{ number_format($totalTerpilahKg, 1, ',', '.') }} kg</p>
-                </div>
+    <div class="space-y-5">
+        {{-- Sapaan Ringkas --}}
+        <div class="flex items-end justify-between gap-3 px-1">
+            <div class="min-w-0">
+                <p class="text-xs font-medium text-[#546960]">Selamat datang,</p>
+                <h1 class="text-2xl font-extrabold tracking-tight text-[#14201b] truncate">{{ $keluarga->nama_kk }}</h1>
             </div>
-
-            {{-- Kalender Check-in 7 Hari Terakhir --}}
-            <div class="rounded-2xl bg-emerald-950/35 p-3.5 backdrop-blur-xs">
-                <div class="mb-2.5 flex items-center justify-between text-xs">
-                    <span class="font-medium text-emerald-100">Jejak lapor 7 hari terakhir</span>
-                    <span class="font-bold text-emerald-200 tabular-nums">{{ $hariLapor7 }}/7 hari</span>
-                </div>
-                <div class="grid grid-cols-7 gap-1.5 text-center">
-                    @foreach($jejak7Hari as $j)
-                        <a href="{{ route('warga.lapor', ['tanggal' => $j['tanggal']->format('Y-m-d')]) }}"
-                           class="flex flex-col items-center gap-1 rounded-xl py-1.5 transition-colors {{ $j['hariIni'] ? 'bg-white/15 ring-1 ring-white/50' : 'hover:bg-white/10' }}">
-                            <span class="text-[10px] font-medium text-emerald-100">{{ $j['hari'] }}</span>
-                            @if($j['lapor'])
-                                <span class="flex size-7 items-center justify-center rounded-full bg-white text-emerald-800 shadow-2xs">
-                                    <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M20 6 9 17l-5-5"/>
-                                    </svg>
-                                </span>
-                            @else
-                                <span class="flex size-7 items-center justify-center rounded-full bg-emerald-950/50 text-xs font-semibold text-emerald-100 tabular-nums">
-                                    {{ $j['angka'] }}
-                                </span>
-                            @endif
-                        </a>
-                    @endforeach
-                </div>
+            <div class="flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-3 py-1.5 shadow-2xs backdrop-blur-md shrink-0">
+                <span class="size-2 rounded-full bg-[#156147]"></span>
+                <span class="text-xs font-bold text-[#14201b] tabular-nums">{{ $selesaiCount }}/{{ $jumlahMateri }} Selesai</span>
             </div>
         </div>
-    </div>
 
-    <div class="relative -mt-9 space-y-5">
-        {{-- Kartu Utama Laporan Hari Ini --}}
-        <section class="kartu p-5 shadow-md space-y-4">
-            @if($laporanHariIni)
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                        <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
-                            <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M20 6 9 17l-5-5"/>
-                            </svg>
+        {{-- PEMUTAR ANIMASI STOP-MOTION BERGAYA LIQUID GLASS (Terang, Bening, Profesional) --}}
+        @if($adaVideoVeo)
+            <section class="kartu overflow-hidden p-3">
+                <video controls playsinline class="aspect-video w-full rounded-2xl bg-[#e7f0eb]">
+                    <source src="{{ asset('video/edukasi-pilah.mp4') }}" type="video/mp4">
+                </video>
+                <div class="px-2 pt-3 pb-1">
+                    <h2 class="text-base font-extrabold text-[#14201b]">Video Panduan Pilah Sampah RW 04</h2>
+                    <p class="mt-0.5 text-xs text-[#546960]">Tekan tombol putar di atas untuk menyimak panduan lengkap.</p>
+                </div>
+            </section>
+        @else
+            <section
+                x-ref="wadahPemutar"
+                x-data="pemutarEdukasi({
+                    adegan: @js($adeganVideo),
+                    csrf: @js(csrf_token()),
+                    selesaiSlugs: @js($dibaca),
+                })"
+                @keydown.escape.window="tutupLayarPenuh()"
+                :class="layarPenuh
+                    ? 'fixed inset-0 z-50 flex h-dvh w-screen flex-col bg-[#edf4f0]/95 backdrop-blur-2xl text-[#14201b]'
+                    : 'kartu overflow-hidden p-3 space-y-3.5 anim-muncul'"
+            >
+                {{-- Header khusus saat mode Layar Penuh Potrait (Liquid Glass Terang) --}}
+                <div x-show="layarPenuh" x-cloak class="flex items-center justify-between gap-3 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2">
+                    <div class="min-w-0">
+                        <span class="text-[11px] font-semibold text-[#546960] tabular-nums">
+                            Bagian <span x-text="indeks + 1"></span> dari <span x-text="adegan.length"></span>
                         </span>
-                        <div>
-                            <p class="text-xs font-semibold text-emerald-700">Laporan hari ini selesai</p>
-                            <h2 class="text-lg font-bold text-zinc-900">{{ $laporanHariIni->status_label }}</h2>
+                        <h2 class="text-base font-extrabold text-[#14201b] truncate" x-text="aktif?.judul"></h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        @click="toggleLayarPenuh()"
+                        aria-label="Kecilkan layar"
+                        class="btn-kedua btn-kecil px-3.5 text-xs font-bold"
+                    >
+                        <span>Kecilkan</span>
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                {{-- Panggung Animasi Stop-Motion --}}
+                <div
+                    class="relative w-full overflow-hidden"
+                    :class="layarPenuh ? 'flex-1 mx-auto max-w-md w-full px-4 flex flex-col justify-center' : ''"
+                >
+                    <div
+                        class="relative w-full overflow-hidden rounded-[1.25rem] border border-white/85 shadow-inner"
+                        :class="layarPenuh ? 'h-full max-h-[54dvh] rounded-[1.75rem] shadow-lg' : 'aspect-[4/3] sm:aspect-video'"
+                    >
+                        <x-panggung-animasi />
+
+                        {{-- Tombol Putar Besar di Tengah saat Belum Diputar (z-10) --}}
+                        <button
+                            type="button"
+                            @click="togglePutar()"
+                            :aria-label="sedangPutar ? 'Jeda animasi' : 'Putar animasi'"
+                            class="absolute inset-0 z-10 flex cursor-pointer items-center justify-center group"
+                        >
+                            <span
+                                x-show="!sedangPutar"
+                                class="flex size-16 items-center justify-center rounded-full border border-white/90 bg-white/80 text-[#156147] shadow-lg backdrop-blur-xl transition-transform duration-150 group-hover:scale-105 group-active:scale-95"
+                            >
+                                <svg class="size-7 ml-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 5.14v14l11-7-11-7z"/>
+                                </svg>
+                            </span>
+                        </button>
+
+                        {{-- Badge Kiri Atas (Liquid Glass Pill) --}}
+                        <div x-show="!layarPenuh" class="pointer-events-none absolute top-3 left-3 z-20 flex items-center gap-2">
+                            <span class="rounded-full border border-white/85 bg-white/75 px-3 py-1 text-[11px] font-bold text-[#14201b] shadow-2xs backdrop-blur-md tabular-nums">
+                                <span x-text="indeks + 1"></span> / <span x-text="adegan.length"></span>
+                            </span>
+                            <span x-show="sedangPutar" x-cloak class="inline-flex items-center gap-1 rounded-full bg-[#156147] px-2.5 py-1 text-[11px] font-bold text-white shadow-2xs">
+                                <span class="flex h-2.5 items-end gap-0.5" aria-hidden="true">
+                                    <span class="bar-suara-1 h-full w-0.5 rounded-full bg-white"></span>
+                                    <span class="bar-suara-2 h-full w-0.5 rounded-full bg-white"></span>
+                                    <span class="bar-suara-3 h-full w-0.5 rounded-full bg-white"></span>
+                                </span>
+                                <span>Suara</span>
+                            </span>
                         </div>
-                    </div>
-                    <span class="rounded-xl bg-emerald-50 px-3 py-1.5 text-sm font-bold text-emerald-800 tabular-nums">
-                        {{ number_format($laporanHariIni->total_kg, 2, ',', '.') }} kg
-                    </span>
-                </div>
 
-                <div class="grid grid-cols-3 gap-2 text-center text-xs tabular-nums">
-                    <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/70 p-2.5">
-                        <p class="font-medium text-emerald-900">Organik</p>
-                        <p class="mt-0.5 text-sm font-bold text-emerald-950">{{ $laporanHariIni->organik_kg }} kg</p>
-                    </div>
-                    <div class="rounded-xl border border-teal-200/80 bg-teal-50/70 p-2.5">
-                        <p class="font-medium text-teal-900">Anorganik</p>
-                        <p class="mt-0.5 text-sm font-bold text-teal-950">{{ $laporanHariIni->anorganik_kg }} kg</p>
-                    </div>
-                    <div class="rounded-xl border border-zinc-200 bg-zinc-100/80 p-2.5">
-                        <p class="font-medium text-zinc-700">Residu</p>
-                        <p class="mt-0.5 text-sm font-bold text-zinc-900">{{ $laporanHariIni->residu_kg }} kg</p>
-                    </div>
-                </div>
-
-                <a href="{{ route('warga.lapor') }}" class="btn-kedua w-full">Perbarui laporan hari ini</a>
-            @else
-                <div class="flex items-start gap-3.5">
-                    <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
-                        <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>
-                        </svg>
-                    </span>
-                    <div class="space-y-1">
-                        <h2 class="text-lg font-bold text-zinc-900">Sudah pilah sampah hari ini?</h2>
-                        <p class="text-sm text-zinc-600 text-pretty">
-                            Catat hasil pilah sampah dapur hari ini, cukup pilih ukuran kantong tanpa perlu timbangan.
-                        </p>
-                    </div>
-                </div>
-                <a href="{{ route('warga.lapor') }}" class="btn-utama w-full">Catat Sampah Hari Ini</a>
-            @endif
-        </section>
-
-        {{-- Kartu Misi & Panduan --}}
-        <section aria-label="Kegiatan warga" class="grid grid-cols-2 gap-3">
-            <a href="{{ route('warga.kuesioner', 'pre') }}" class="kartu-aksi flex flex-col justify-between gap-3 p-4">
-                <div class="flex items-center justify-between">
-                    <span class="flex size-11 items-center justify-center rounded-2xl {{ $keluarga->pretest ? 'bg-emerald-100 text-emerald-700' : 'bg-emerald-50 text-emerald-800' }}">
-                        <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                        </svg>
-                    </span>
-                    <span class="badge {{ $keluarga->pretest ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-700 text-white' }}">
-                        {{ $keluarga->pretest ? 'Selesai' : 'Isi' }}
-                    </span>
-                </div>
-                <div>
-                    <p class="font-bold text-zinc-900">Kuesioner Awal</p>
-                    <p class="mt-0.5 text-xs text-zinc-600">{{ $keluarga->pretest ? 'Terima kasih sudah mengisi' : 'Survei pemahaman awal' }}</p>
-                </div>
-            </a>
-
-            <a href="{{ route('warga.belajar') }}" class="kartu-aksi flex flex-col justify-between gap-3 p-4">
-                <div class="flex items-center justify-between">
-                    <span class="flex size-11 items-center justify-center rounded-2xl bg-teal-50 text-teal-800">
-                        <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
-                        </svg>
-                    </span>
-                    <span class="badge bg-emerald-50 text-emerald-800 tabular-nums">{{ $keluarga->jumlahMateriDibaca() }}/{{ $jumlahMateri }}</span>
-                </div>
-                <div class="space-y-1.5">
-                    <p class="font-bold text-zinc-900">Pojok Edukasi</p>
-                    <div class="h-1.5 w-full overflow-hidden rounded-full bg-zinc-100">
-                        <div class="h-full rounded-full bg-emerald-600" style="width: {{ $persenMateri }}%"></div>
-                    </div>
-                </div>
-            </a>
-
-            @if($posttestDibuka)
-                <a href="{{ route('warga.kuesioner', 'post') }}" class="kartu-aksi col-span-2 flex items-center justify-between gap-3 p-4">
-                    <div class="flex items-center gap-3.5">
-                        <span class="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800">
-                            <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/>
+                        {{-- Tombol Perbesar Layar Penuh Potrait (Liquid Glass Pill, z-30) --}}
+                        <button
+                            x-show="!layarPenuh"
+                            type="button"
+                            @click.stop="toggleLayarPenuh()"
+                            aria-label="Perbesar ke layar penuh potrait"
+                            class="absolute top-3 right-3 z-30 inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/85 bg-white/78 px-3.5 text-xs font-bold text-[#14201b] shadow-xs backdrop-blur-md transition hover:bg-white active:scale-95"
+                        >
+                            <svg class="size-3.5 text-[#156147]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
                             </svg>
-                        </span>
-                        <div>
-                            <p class="font-bold text-zinc-900">Kuesioner Akhir Dibuka</p>
-                            <p class="text-xs text-zinc-600">{{ $keluarga->posttest ? 'Jawaban akhir sudah tersimpan' : 'Bantu kami mengevaluasi kegiatan KKN di RT 05' }}</p>
-                        </div>
+                            <span>Perbesar</span>
+                        </button>
                     </div>
-                    <span class="badge {{ $keluarga->posttest ? 'bg-emerald-100 text-emerald-800' : 'bg-emerald-700 text-white' }}">
-                        {{ $keluarga->posttest ? 'Selesai' : 'Isi' }}
-                    </span>
-                </a>
-            @endif
-        </section>
-
-        {{-- Riwayat Singkat --}}
-        @if($laporanTerbaru->isNotEmpty())
-            <section class="kartu overflow-hidden">
-                <div class="flex items-center justify-between border-b border-zinc-100 px-5 py-3.5">
-                    <h2 class="font-bold text-zinc-900">Catatan terakhir</h2>
-                    <a href="{{ route('warga.riwayat') }}" class="text-xs font-semibold text-emerald-700">Lihat semua</a>
                 </div>
-                <div class="divide-y divide-zinc-100">
-                    @foreach($laporanTerbaru->take(3) as $l)
-                        <a href="{{ route('warga.lapor', ['tanggal' => $l->tanggal->format('Y-m-d')]) }}"
-                           class="flex items-center justify-between gap-3 px-5 py-3 hover:bg-zinc-50 transition-colors duration-150">
-                            <div class="flex items-center gap-3">
-                                <span class="size-2.5 rounded-full {{ $l->status_pilah === 'ya' ? 'bg-emerald-600' : ($l->status_pilah === 'sebagian' ? 'bg-teal-500' : 'bg-zinc-400') }}"></span>
-                                <div>
-                                    <p class="text-sm font-semibold text-zinc-900">{{ $l->tanggal->translatedFormat('l, j F') }}</p>
-                                    <p class="text-xs text-zinc-500">{{ $l->status_label }}</p>
-                                </div>
+
+                {{-- Panel Bawah Liquid Glass: Progress, Subtitle, & Kontrol --}}
+                <div
+                    :class="layarPenuh
+                        ? 'mx-auto w-full max-w-md px-4 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-3.5'
+                        : 'px-1.5 pb-1 space-y-3.5'"
+                >
+                    {{-- Progress Bar 5 Bagian --}}
+                    <div class="grid grid-cols-5 gap-1.5">
+                        <template x-for="(item, idx) in adegan" :key="idx">
+                            <div class="h-1.5 overflow-hidden rounded-full bg-[#156147]/12">
+                                <div
+                                    class="h-full rounded-full bg-[#156147] transition-[width] duration-200"
+                                    :style="'width: ' + (idx < indeks ? 100 : (idx === indeks ? (sedangPutar ? Math.max(8, progres) : (tamat ? 100 : 0)) : 0)) + '%'"
+                                ></div>
                             </div>
-                            <span class="rounded-lg bg-zinc-100 px-2.5 py-1 text-xs font-bold text-zinc-800 tabular-nums">{{ number_format($l->total_kg, 2, ',', '.') }} kg</span>
-                        </a>
-                    @endforeach
+                        </template>
+                    </div>
+
+                    {{-- Judul & Subtitle Kontras Jelas --}}
+                    <div class="space-y-1">
+                        <h2 x-show="!layarPenuh" class="text-base font-extrabold tracking-tight text-[#14201b]" x-text="aktif?.judul"></h2>
+                        <p
+                            class="leading-relaxed font-medium text-[#3b4f47] text-pretty"
+                            :class="layarPenuh ? 'rounded-2xl border border-white/85 bg-white/75 px-4 py-3 text-base text-[#14201b] shadow-2xs backdrop-blur-md min-h-20' : 'text-sm min-h-11'"
+                            x-text="subtitleAktif"
+                        ></p>
+                    </div>
+
+                    {{-- Tombol Kontrol Utama --}}
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            @click="sebelumnya()"
+                            :disabled="indeks === 0"
+                            aria-label="Bagian sebelumnya"
+                            class="btn-kedua btn-kecil px-3.5"
+                        >
+                            ‹ Kembali
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="togglePutar()"
+                            class="btn-utama btn-kecil flex-1"
+                        >
+                            <span x-show="!sedangPutar" class="inline-flex items-center gap-1.5">
+                                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+                                <span x-text="tamat ? 'Putar Ulang' : 'Putar Animasi'"></span>
+                            </span>
+                            <span x-show="sedangPutar" x-cloak class="inline-flex items-center gap-1.5">
+                                <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                                <span>Jeda</span>
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="berikutnya()"
+                            :disabled="indeks === adegan.length - 1"
+                            aria-label="Bagian berikutnya"
+                            class="btn-kedua btn-kecil px-3.5"
+                        >
+                            Lanjut ›
+                        </button>
+                    </div>
+
+                    {{-- Pilihan Cepat 5 Bagian --}}
+                    <div class="flex items-center gap-1.5 overflow-x-auto pt-0.5">
+                        <template x-for="(item, idx) in adegan" :key="idx">
+                            <button
+                                type="button"
+                                @click="pilihAdegan(idx)"
+                                class="shrink-0 cursor-pointer rounded-xl px-3 py-1.5 text-xs font-bold transition-colors"
+                                :class="indeks === idx
+                                    ? 'bg-[#156147] text-white shadow-2xs'
+                                    : (selesaiSlugs.includes(item.slug) ? 'border border-[#156147]/20 bg-[#156147]/10 text-[#156147]' : 'border border-white/80 bg-white/60 text-[#4c6158] hover:bg-white')"
+                                x-text="(idx + 1) + '. ' + item.judul.replace(/^\d+\.\s*/, '').split(' ').slice(0, 2).join(' ')"
+                            ></button>
+                        </template>
+                    </div>
                 </div>
             </section>
         @endif
+
+        {{-- Kartu Ajakan Kuesioner (Liquid Glass Serasi) --}}
+        @if(! $keluarga->pretest)
+            <a href="{{ route('warga.kuesioner', 'pre') }}" class="kartu-aksi block p-4">
+                <div class="flex items-center gap-3.5">
+                    <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#156147]/12 text-[#156147] ring-1 ring-[#156147]/15">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-[#14201b]">Isi Kuesioner Awal (Pre-test)</p>
+                        <p class="text-xs text-[#546960]">Mohon bantu isi kuesioner singkat KKN RW 04.</p>
+                    </div>
+                    <span class="btn-utama btn-kecil shrink-0">Isi</span>
+                </div>
+            </a>
+        @elseif($posttestDibuka && ! $keluarga->posttest)
+            <a href="{{ route('warga.kuesioner', 'post') }}" class="kartu-aksi block p-4">
+                <div class="flex items-center gap-3.5">
+                    <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#156147]/12 text-[#156147] ring-1 ring-[#156147]/15">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3L22 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-[#14201b]">Isi Kuesioner Akhir (Post-test)</p>
+                        <p class="text-xs text-[#546960]">Ceritakan perubahan setelah menyimak edukasi.</p>
+                    </div>
+                    <span class="btn-utama btn-kecil shrink-0">Isi</span>
+                </div>
+            </a>
+        @endif
+
+        {{-- 2 Kartu Liquid Glass: Main Pilah & Baca Detail --}}
+        <section class="grid grid-cols-2 gap-3">
+            <a href="{{ route('warga.permainan') }}" class="kartu-aksi p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="flex size-11 items-center justify-center rounded-2xl bg-[#156147]/10 text-[#156147] ring-1 ring-[#156147]/15">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                            <rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="13" r="1"/><circle cx="18" cy="11" r="1"/>
+                        </svg>
+                    </span>
+                    <span class="badge bg-white/80 text-[#156147] ring-1 ring-[#156147]/15 tabular-nums">{{ $skorGame > 0 ? $skorGame : '10 Soal' }}</span>
+                </div>
+                <div>
+                    <p class="text-base font-extrabold tracking-tight text-[#14201b]">Main Pilah</p>
+                    <p class="mt-0.5 text-xs text-[#546960]">{{ $skorGame > 0 ? 'Skor terbaik Anda' : 'Latihan seru di HP' }}</p>
+                </div>
+            </a>
+
+            <a href="{{ route('warga.belajar') }}" class="kartu-aksi p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="flex size-11 items-center justify-center rounded-2xl bg-[#156147]/10 text-[#156147] ring-1 ring-[#156147]/15">
+                        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                            <path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+                        </svg>
+                    </span>
+                    <span class="badge bg-white/80 text-[#156147] ring-1 ring-[#156147]/15 tabular-nums">{{ $selesaiCount }}/{{ $jumlahMateri }}</span>
+                </div>
+                <div>
+                    <p class="text-base font-extrabold tracking-tight text-[#14201b]">Baca Detail</p>
+                    <p class="mt-0.5 text-xs text-[#546960]">5 modul ringkas</p>
+                </div>
+            </a>
+        </section>
     </div>
 </x-layout>

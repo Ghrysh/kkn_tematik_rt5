@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Keluarga;
-use App\Models\LaporanPilah;
 use App\Models\Pengaturan;
 use App\Models\Rumah;
 use Illuminate\Http\Request;
@@ -13,64 +12,66 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $keluarga = Keluarga::with(['rumah', 'pretest', 'posttest', 'laporanTerakhir', 'kunjungan', 'materiDibaca'])
-            ->orderBy('kode')->get();
+        $keluarga = Keluarga::with(['rumah', 'pretest', 'posttest', 'kunjungan', 'materiDibaca'])
+            ->orderBy('kode')
+            ->get();
 
         $totalKk = $keluarga->count();
         $jumlahRumah = Rumah::count();
         $jumlahJiwa = (int) $keluarga->sum('jumlah_anggota');
+        $jumlahMateri = count(config('pilah.materi'));
 
         $sudahPre = $keluarga->filter(fn ($k) => $k->pretest)->count();
         $sudahPost = $keluarga->filter(fn ($k) => $k->posttest)->count();
         $teredukasi = $keluarga->filter(fn ($k) => $k->sudahTeredukasi())->count();
         $pahamPre = $keluarga->filter(fn ($k) => $k->pretest?->sudahPaham())->count();
+        $sudahMainGame = $keluarga->filter(fn ($k) => ($k->main_game_count ?? 0) > 0);
+        $rataSkorGame = $sudahMainGame->count() > 0 ? round($sudahMainGame->avg('skor_game'), 1) : 0;
 
-        $statusPilah = $keluarga->map(fn ($k) => $k->statusPilahTerkini());
-        $memilah = $statusPilah->filter(fn ($s) => $s === 'ya')->count();
-        $sebagian = $statusPilah->filter(fn ($s) => $s === 'sebagian')->count();
-        $aktifLapor = $statusPilah->filter()->count();
+        $persenTeredukasi = $totalKk ? round($teredukasi / $totalKk * 100, 1) : 0;
 
-        // Ketaatan pemilahan (rumus Modul Pendampingan Pelaporan), dihitung per KK.
-        $ketaatan = $totalKk ? round($memilah / $totalKk * 100, 1) : 0;
-
-        $mulai = today()->subDays(6);
-        $timbulan = LaporanPilah::where('tanggal', '>=', $mulai)
-            ->selectRaw('COALESCE(SUM(organik_kg),0) organik, COALESCE(SUM(anorganik_kg),0) anorganik, COALESCE(SUM(residu_kg),0) residu, COUNT(*) jumlah')
-            ->first();
-
-        $perHari = LaporanPilah::where('tanggal', '>=', $mulai)
-            ->selectRaw('tanggal, SUM(organik_kg) organik, SUM(anorganik_kg) anorganik, SUM(residu_kg) residu, COUNT(*) jumlah')
-            ->groupBy('tanggal')->orderBy('tanggal')->get()->keyBy(fn ($r) => $r->tanggal->toDateString());
-
-        $hari = collect(range(6, 0))->map(function ($i) use ($perHari) {
-            $t = today()->subDays($i);
-            $r = $perHari->get($t->toDateString());
+        // Rekap per RT (RT 01 - RT 09)
+        $rekapRt = collect(config('pilah.daftar_rt'))->map(function (string $rt) use ($keluarga) {
+            $wargaRt = $keluarga->filter(fn ($k) => str_pad((string) ($k->rumah?->rt ?? ''), 2, '0', STR_PAD_LEFT) === $rt);
+            $kk = $wargaRt->count();
+            $edu = $wargaRt->filter(fn ($k) => $k->sudahTeredukasi())->count();
+            $pre = $wargaRt->filter(fn ($k) => $k->pretest)->count();
 
             return [
-                'tanggal' => $t,
-                'organik' => (float) ($r->organik ?? 0),
-                'anorganik' => (float) ($r->anorganik ?? 0),
-                'residu' => (float) ($r->residu ?? 0),
-                'jumlah' => (int) ($r->jumlah ?? 0),
+                'rt' => $rt,
+                'kk' => $kk,
+                'teredukasi' => $edu,
+                'pretest' => $pre,
+                'persen' => $kk ? round($edu / $kk * 100) : 0,
             ];
         });
 
-        $belumInputLldikti = LaporanPilah::where('sudah_input_lldikti', false)->count();
-
-        $perluDikunjungi = $keluarga->filter(fn ($k) => ! $k->pretest || $k->statusPilahTerkini() === null || $k->statusPilahTerkini() === 'tidak')
-            ->sortBy(fn ($k) => $k->laporanTerakhir?->tanggal?->timestamp ?? 0)
+        $perluPendampingan = $keluarga
+            ->filter(fn ($k) => ! $k->pretest || ! $k->sudahTeredukasi())
             ->take(10);
 
-        return view('admin.dashboard', compact(
-            'keluarga', 'totalKk', 'jumlahRumah', 'jumlahJiwa', 'sudahPre', 'sudahPost', 'teredukasi', 'pahamPre',
-            'memilah', 'sebagian', 'aktifLapor', 'ketaatan', 'timbulan', 'hari', 'belumInputLldikti', 'perluDikunjungi',
-        ) + ['posttestDibuka' => Pengaturan::posttestDibuka()]);
+        return view('admin.dashboard', [
+            'totalKk' => $totalKk,
+            'jumlahRumah' => $jumlahRumah,
+            'jumlahJiwa' => $jumlahJiwa,
+            'jumlahMateri' => $jumlahMateri,
+            'sudahPre' => $sudahPre,
+            'sudahPost' => $sudahPost,
+            'teredukasi' => $teredukasi,
+            'pahamPre' => $pahamPre,
+            'jumlahMainGame' => $sudahMainGame->count(),
+            'rataSkorGame' => $rataSkorGame,
+            'persenTeredukasi' => $persenTeredukasi,
+            'rekapRt' => $rekapRt,
+            'perluPendampingan' => $perluPendampingan,
+            'posttestDibuka' => Pengaturan::posttestDibuka(),
+        ]);
     }
 
     public function posttest(Request $request)
     {
         Pengaturan::simpan('posttest_dibuka', $request->boolean('buka') ? '1' : '0');
 
-        return back()->with('berhasil', $request->boolean('buka') ? 'Kuesioner akhir dibuka untuk warga.' : 'Kuesioner akhir ditutup.');
+        return back()->with('berhasil', $request->boolean('buka') ? 'Kuesioner akhir (Post-test) dibuka untuk warga.' : 'Kuesioner akhir (Post-test) ditutup.');
     }
 }

@@ -30,7 +30,7 @@ class KuesionerController extends Controller
 
     public function rekap()
     {
-        $semua = Kuesioner::with('keluarga')->get()->groupBy('jenis');
+        $semua = Kuesioner::with('keluarga.rumah')->get()->groupBy('jenis');
         $pre = $semua->get('pre', collect());
         $post = $semua->get('post', collect());
 
@@ -55,14 +55,19 @@ class KuesionerController extends Controller
             ]),
         ]);
 
+        $rataTotalPre = $pre->isEmpty() ? null : round($pre->map(fn ($k) => $k->skorTotal())->filter()->avg(), 2);
+        $rataTotalPost = $post->isEmpty() ? null : round($post->map(fn ($k) => $k->skorTotal())->filter()->avg(), 2);
+
         $terbuka = $pre->concat($post)
             ->filter(fn ($k) => $k->jawaban_fasilitas || $k->jawaban_harapan)
-            ->sortBy(fn ($k) => $k->keluarga->kode);
+            ->sortBy(fn ($k) => [$k->keluarga->rumah->rt ?? '99', $k->keluarga->nama_kk]);
 
         return view('admin.kuesioner', [
             'bagian' => $bagian,
             'jumlahPre' => $pre->count(),
             'jumlahPost' => $post->count(),
+            'rataTotalPre' => $rataTotalPre,
+            'rataTotalPost' => $rataTotalPost,
             'terbuka' => $terbuka,
         ]);
     }

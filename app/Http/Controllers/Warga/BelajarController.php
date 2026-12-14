@@ -45,6 +45,10 @@ class BelajarController extends Controller
         $keluarga = $request->attributes->get('keluarga');
         MateriDibaca::firstOrCreate(['keluarga_id' => $keluarga->id, 'materi' => $materi]);
 
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'materi' => $materi]);
+        }
+
         $slugs = array_keys($daftar);
         $berikut = $slugs[array_search($materi, $slugs, true) + 1] ?? null;
 

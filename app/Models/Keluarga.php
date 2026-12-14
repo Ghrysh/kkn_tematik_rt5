@@ -12,7 +12,7 @@ class Keluarga extends Model
 {
     protected $table = 'keluarga';
 
-    protected $fillable = ['rumah_id', 'kode', 'nama_kk', 'jumlah_anggota', 'no_hp', 'pin', 'login_token', 'catatan', 'terakhir_masuk'];
+    protected $fillable = ['rumah_id', 'kode', 'nama_kk', 'jumlah_anggota', 'no_hp', 'pin', 'login_token', 'catatan', 'terakhir_masuk', 'skor_game', 'main_game_count'];
 
     protected $hidden = ['pin', 'login_token'];
 
@@ -22,6 +22,8 @@ class Keluarga extends Model
             'pin' => 'encrypted',
             'terakhir_masuk' => 'datetime',
             'jumlah_anggota' => 'integer',
+            'skor_game' => 'integer',
+            'main_game_count' => 'integer',
         ];
     }
 
@@ -36,8 +38,8 @@ class Keluarga extends Model
 
     public static function kodeBerikutnya(): string
     {
-        $rt = config('pilah.wilayah.rt');
-        $prefix = "RT{$rt}-";
+        $rw = config('pilah.wilayah.rw', '04');
+        $prefix = "RW{$rw}-";
         $last = static::where('kode', 'like', $prefix.'%')->orderByDesc('kode')->value('kode');
         $n = $last ? ((int) Str::after($last, $prefix)) + 1 : 1;
 
@@ -69,16 +71,6 @@ class Keluarga extends Model
         return $this->hasOne(Kuesioner::class)->where('jenis', 'post');
     }
 
-    public function laporan(): HasMany
-    {
-        return $this->hasMany(LaporanPilah::class)->orderByDesc('tanggal');
-    }
-
-    public function laporanTerakhir(): HasOne
-    {
-        return $this->hasOne(LaporanPilah::class)->latestOfMany('tanggal');
-    }
-
     public function kunjungan(): HasMany
     {
         return $this->hasMany(Kunjungan::class)->orderByDesc('tanggal')->orderByDesc('id');
@@ -95,14 +87,16 @@ class Keluarga extends Model
         return $this->rumah?->alamat ?? '';
     }
 
-    /** Teredukasi = sudah dikunjungi untuk edukasi, atau sudah membaca semua materi. */
+    /** Teredukasi = sudah dikunjungi edukasi, membaca semua materi, atau skor game >= 70. */
     public function sudahTeredukasi(): bool
     {
         $edukasi = $this->relationLoaded('kunjungan')
             ? $this->kunjungan->contains('jenis', 'edukasi')
             : $this->kunjungan()->where('jenis', 'edukasi')->exists();
 
-        return $edukasi || $this->jumlahMateriDibaca() >= count(config('pilah.materi'));
+        return $edukasi
+            || $this->jumlahMateriDibaca() >= count(config('pilah.materi'))
+            || ($this->skor_game ?? 0) >= 70;
     }
 
     public function jumlahMateriDibaca(): int
@@ -110,17 +104,6 @@ class Keluarga extends Model
         return $this->relationLoaded('materiDibaca')
             ? $this->materiDibaca->count()
             : $this->materiDibaca()->count();
-    }
-
-    /** Status pilah dari laporan dalam N hari terakhir. null = tidak ada laporan. */
-    public function statusPilahTerkini(): ?string
-    {
-        $l = $this->laporanTerakhir;
-        if (! $l || $l->tanggal->lt(now()->subDays(config('pilah.hari_aktif'))->startOfDay())) {
-            return null;
-        }
-
-        return $l->status_pilah;
     }
 
     public function linkMasuk(): string

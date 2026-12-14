@@ -1,12 +1,18 @@
-<x-layout judul="Kuesioner Warga" navigasi="warga">
+<x-layout judul="Kuesioner Warga — RW 04 Nyengseret" navigasi="warga">
     <div class="space-y-5">
-        <div>
-            <h1 class="text-2xl font-semibold text-zinc-900 text-balance">
-                {{ $jenis === 'pre' ? 'Kuesioner awal' : 'Kuesioner akhir' }}
-            </h1>
-            <p class="mt-1 text-sm text-zinc-600 text-pretty">
-                Jawab sesuai kondisi keluarga Anda. Data ini hanya dipakai untuk kegiatan KKN RT {{ config('pilah.wilayah.rt') }}.
-            </p>
+        <div class="hero-hijau rounded-3xl p-5 shadow-sm">
+            <div class="flex items-center gap-3.5">
+                <x-maskot ukuran="sm" suasana="ramah" />
+                <div class="min-w-0 flex-1">
+                    <span class="text-[11px] font-semibold text-emerald-200">KKN Tematik RW {{ config('pilah.wilayah.rw') }} {{ config('pilah.wilayah.kelurahan') }}</span>
+                    <h1 class="text-xl font-extrabold text-white text-balance">
+                        {{ $jenis === 'pre' ? 'Kuesioner Awal (Pre-test)' : 'Kuesioner Akhir (Post-test)' }}
+                    </h1>
+                    <p class="mt-0.5 text-xs text-emerald-100 text-pretty">
+                        Jawab sesuai kondisi keluarga Anda. Anda juga bisa menekan tombol speaker untuk mendengarkan pertanyaan.
+                    </p>
+                </div>
+            </div>
         </div>
 
         <x-form-kuesioner :aksi="$aksi" :kembali="$kembali" :keluarga="$keluarga" :jenis="$jenis" :isian="$isian" />

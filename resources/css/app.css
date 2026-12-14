@@ -11,6 +11,18 @@
 @layer base {
     html {
         -webkit-tap-highlight-color: transparent;
+        background-color: #e9f0ec;
+        color: #14201b;
+    }
+
+    /* Latar lembut bergradasi halus agar efek kaca cair (Liquid Glass) terlihat nyata & elegan */
+    body {
+        background:
+            radial-gradient(90% 50% at 15% 5%, rgba(202, 229, 215, 0.85), transparent 65%),
+            radial-gradient(85% 45% at 88% 12%, rgba(215, 234, 226, 0.8), transparent 60%),
+            radial-gradient(95% 55% at 50% 100%, rgba(207, 228, 217, 0.7), transparent 65%),
+            #eef4f0;
+        background-attachment: fixed;
     }
 
     [x-cloak] {
@@ -18,37 +30,180 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-emerald-600);
+        outline: 2px solid #156147;
         outline-offset: 2px;
     }
 
     dialog::backdrop {
-        background: rgb(9 24 19 / 0.55);
-        backdrop-filter: blur(2px);
+        background: rgba(20, 32, 27, 0.35);
+        backdrop-filter: blur(8px);
+    }
+}
+
+@keyframes melayang {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes kedip {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+}
+
+@keyframes lambaian {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-14deg); }
+}
+
+@keyframes gelombangSuara {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+}
+
+@keyframes munculKartu {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes loncatCeria {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    65% { transform: translateY(-4px); }
+}
+
+/* Gaya Stop-Motion (frame-by-frame stepped animation) */
+@keyframes stopGoyang {
+    0%, 100% { transform: rotate(-3deg) translateY(0px); }
+    50% { transform: rotate(3deg) translateY(-4px); }
+}
+
+@keyframes stopJatuh {
+    0% { transform: translateY(-34px) rotate(-12deg) scale(0.85); opacity: 0; }
+    20% { opacity: 1; }
+    75% { transform: translateY(10px) rotate(6deg) scale(1); opacity: 1; }
+    100% { transform: translateY(20px) rotate(0deg) scale(0.7); opacity: 0; }
+}
+
+@keyframes stopLalat {
+    0% { transform: translate(0px, 0px); }
+    25% { transform: translate(12px, -9px); }
+    50% { transform: translate(-8px, -14px); }
+    75% { transform: translate(-12px, -4px); }
+    100% { transform: translate(0px, 0px); }
+}
+
+@keyframes stopBau {
+    0% { transform: translateY(4px) scaleY(0.85); opacity: 0.25; }
+    50% { transform: translateY(-6px) scaleY(1.1); opacity: 0.9; }
+    100% { transform: translateY(-14px) scaleY(0.9); opacity: 0.15; }
+}
+
+@keyframes stopTetes {
+    0% { transform: translateY(0px); opacity: 0; }
+    25% { opacity: 1; }
+    100% { transform: translateY(26px); opacity: 0; }
+}
+
+@keyframes stopKilau {
+    0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.35; }
+    50% { transform: scale(1.25) rotate(22deg); opacity: 1; }
+}
+
+@keyframes stopTumbuh {
+    0% { transform: scaleY(0.75) translateY(8px); }
+    50% { transform: scaleY(1.06) translateY(-2px); }
+    100% { transform: scaleY(1) translateY(0px); }
+}
+
+.anim-melayang { animation: melayang 3.4s ease-in-out infinite; }
+.anim-kedip { transform-origin: center; transform-box: fill-box; animation: kedip 4.2s ease-in-out infinite; }
+.anim-lambaian { transform-origin: 82% 65%; animation: lambaian 2.2s ease-in-out infinite; }
+.anim-muncul { animation: munculKartu 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-loncat { animation: loncatCeria 0.55s ease-out; }
+.bar-suara-1 { animation: gelombangSuara 0.55s ease-in-out infinite; }
+.bar-suara-2 { animation: gelombangSuara 0.55s ease-in-out 0.16s infinite; }
+.bar-suara-3 { animation: gelombangSuara 0.55s ease-in-out 0.32s infinite; }
+
+.anim-stop-goyang { transform-box: fill-box; transform-origin: center; animation: stopGoyang 0.9s steps(2, end) infinite; }
+.anim-stop-jatuh { transform-box: fill-box; transform-origin: center; animation: stopJatuh 2.1s steps(6, end) infinite; }
+.anim-stop-jatuh-2 { transform-box: fill-box; transform-origin: center; animation: stopJatuh 2.1s steps(6, end) 0.7s infinite; }
+.anim-stop-jatuh-3 { transform-box: fill-box; transform-origin: center; animation: stopJatuh 2.1s steps(6, end) 1.4s infinite; }
+.anim-stop-lalat { animation: stopLalat 1.4s steps(4, end) infinite; }
+.anim-stop-bau { transform-box: fill-box; transform-origin: bottom center; animation: stopBau 1.5s steps(3, end) infinite; }
+.anim-stop-tetes { animation: stopTetes 1.1s steps(4, end) infinite; }
+.anim-stop-kilau { transform-box: fill-box; transform-origin: center; animation: stopKilau 1.2s steps(2, end) infinite; }
+.anim-stop-tumbuh { transform-box: fill-box; transform-origin: bottom center; animation: stopTumbuh 1.6s steps(3, end) infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+    .anim-melayang, .anim-kedip, .anim-lambaian, .anim-muncul, .anim-loncat,
+    .bar-suara-1, .bar-suara-2, .bar-suara-3,
+    .anim-stop-goyang, .anim-stop-jatuh, .anim-stop-jatuh-2, .anim-stop-jatuh-3,
+    .anim-stop-lalat, .anim-stop-bau, .anim-stop-tetes, .anim-stop-kilau, .anim-stop-tumbuh {
+        animation: none !important;
     }
 }
 
 @layer components {
+    /* Liquid Glass Surface: pakai utility Tailwind agar standard backdrop-filter tidak dihapus LightningCSS */
+    .kartu {
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.54) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.84);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.94),
+            0 10px 30px rgba(17, 56, 42, 0.06),
+            0 1px 2px rgba(17, 56, 42, 0.04);
+        @apply rounded-[1.75rem] backdrop-blur-2xl backdrop-saturate-150;
+    }
+
+    .kartu-aksi {
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.56) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 8px 24px rgba(17, 56, 42, 0.055),
+            0 1px 2px rgba(17, 56, 42, 0.03);
+        @apply rounded-[1.75rem] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/80 active:scale-[0.99];
+    }
+
+    /* Hero Hijau Botanis Tenang + Lapisan Glass Specular (tidak gelap hitam, tidak neon) */
     .hero-hijau {
-        @apply relative overflow-hidden bg-gradient-to-br from-emerald-900 via-emerald-700 to-emerald-500 text-white;
+        background: linear-gradient(145deg, #1b6b50 0%, #14533e 55%, #114534 100%);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.28),
+            0 14px 32px rgba(17, 69, 52, 0.16);
+        @apply relative overflow-hidden text-white;
     }
 
     .btn-utama,
     .btn-kedua,
     .btn-bahaya {
-        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-50;
+        @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl px-5 font-semibold tracking-tight transition-all duration-150 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed;
     }
 
+    /* Tombol utama hijau botanis solid yang tenang & profesional (tanpa neon) */
     .btn-utama {
-        @apply bg-emerald-600 text-white shadow-sm shadow-emerald-900/15 hover:bg-emerald-700 active:bg-emerald-800;
+        background: linear-gradient(180deg, #1b6e52 0%, #155942 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.25),
+            0 6px 16px rgba(21, 89, 66, 0.20);
+        @apply text-white hover:brightness-105 active:brightness-95;
     }
 
+    /* Tombol kedua bergaya Liquid Glass bening */
     .btn-kedua {
-        @apply border border-zinc-200 bg-white text-zinc-800 shadow-2xs hover:border-zinc-300 hover:bg-zinc-50 active:bg-zinc-100;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            0 2px 8px rgba(17, 56, 42, 0.06);
+        @apply text-[#1b2e26] hover:bg-white/90 active:bg-white;
     }
 
     .btn-bahaya {
-        @apply bg-red-600 text-white shadow-xs hover:bg-red-700;
+        @apply bg-rose-600 text-white shadow-xs hover:bg-rose-700;
     }
 
     .btn-kecil {
@@ -56,31 +211,18 @@
     }
 
     .input {
-        @apply block min-h-12 w-full rounded-xl border border-zinc-300 bg-zinc-50/50 px-3.5 text-zinc-900 transition-colors duration-150 placeholder:text-zinc-400 focus:border-emerald-600 focus:bg-white focus:ring-3 focus:ring-emerald-600/15 focus:outline-none;
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(20, 48, 37, 0.14);
+        @apply block min-h-12 w-full rounded-xl px-3.5 text-[#14201b] transition-all duration-150 placeholder:text-[#6f827a] focus:border-[#156147] focus:bg-white focus:ring-4 focus:ring-[#156147]/12 focus:outline-none;
     }
 
     .label {
-        @apply mb-1.5 block text-sm font-semibold text-zinc-800;
-    }
-
-    .kartu {
-        @apply rounded-2xl border border-zinc-200/80 bg-white shadow-xs;
-    }
-
-    .kartu-aksi {
-        @apply rounded-2xl border border-zinc-200/80 bg-white shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md active:scale-[0.99];
+        @apply mb-1.5 block text-sm font-semibold text-[#1d3028];
     }
 
     .tautan {
-        @apply font-semibold text-emerald-700 underline decoration-emerald-700/30 underline-offset-4 hover:decoration-emerald-700;
-    }
-
-    .pilihan {
-        @apply flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border border-zinc-200 bg-white px-4 transition-all duration-150 hover:border-emerald-300 hover:bg-emerald-50/30 has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50/80 has-[:checked]:shadow-2xs has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald-600;
-    }
-
-    .pilihan input {
-        @apply size-5 shrink-0 accent-emerald-600;
+        @apply font-semibold text-[#156147] underline decoration-[#156147]/30 underline-offset-4 hover:decoration-[#156147];
     }
 
     .badge {
